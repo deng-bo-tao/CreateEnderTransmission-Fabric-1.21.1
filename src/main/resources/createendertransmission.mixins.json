@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.forsteri.createendertransmission.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "createendertransmission.refmap.json",
+  "mixins": [
+    "FluidTransmitterOnContraptionMixin"
+  ],
+  "client": [],
+  "minVersion": "0.8"
+}

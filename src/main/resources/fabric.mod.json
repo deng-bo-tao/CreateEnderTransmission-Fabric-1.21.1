@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "createendertransmission",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "Non-dimensional Machines. Energy, item and fluid transmission with no space limit, ported to Fabric 1.21.1.",
+  "authors": [
+    "Forsteri"
+  ],
+  "contact": {
+    "sources": "https://github.com/Forsteri123/CreateEnderTransmission"
+  },
+  "license": "MIT",
+  "icon": "assets/createendertransmission/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.forsteri.createendertransmission.CreateEnderTransmission"
+    ]
+  },
+  "mixins": [
+    "createendertransmission.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "create": ">=${create_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21"
+  }
+}

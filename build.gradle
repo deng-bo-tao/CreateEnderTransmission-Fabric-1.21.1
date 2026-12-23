@@ -1,0 +1,97 @@
+plugins {
+    id 'fabric-loom' version '1.11.8'
+    id 'maven-publish'
+}
+
+version = "${mod_version}-${minecraft_version}-fabric"
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }
+    maven { url = "https://maven.shedaniel.me/" }
+    maven { url = "https://maven.terraformersmc.com/releases/" }
+    maven { url = "https://mvn.devos.one/snapshots/" }
+    maven { url = "https://maven.createmod.net" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    // Local copy of Loom's cached 1.21.1 layered (official + intermediary + named) mapping jar.
+    // This keeps the build fully offline-capable.
+    mappings files("mappings/mojmap.jar")
+
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    compileOnly "com.google.code.findbugs:jsr305:3.0.2"
+
+    // Local Create Fabric 6.0.10.10 port (1.21.1, legacy Flywheel 0.9) and its bundled modules.
+    modImplementation files(
+            "libs/create-fabric-6.0.10.10+1.21.1.jar",
+            "libs/create-flywheel-6.0.10.10+1.21.1.jar",
+            "libs/create-registrate_fabric-6.0.10.10+1.21.1.jar",
+            "libs/create-porting_lib_ufo-6.0.10.10+1.21.1.jar"
+    )
+}
+
+sourceSets {
+    main {
+        resources {
+            srcDir("src/generated/resources")
+        }
+    }
+}
+
+loom {
+    mixin {
+        defaultRefmapName.set("createendertransmission.refmap.json")
+    }
+}
+
+processResources {
+    Map<String, String> properties = new HashMap<>()
+    properties.put("version", version)
+    properties.put("mod_id", mod_id)
+    properties.put("mod_name", mod_name)
+    properties.put("mod_authors", mod_authors)
+    properties.put("mod_license", mod_license)
+    properties.put("mod_description", mod_description)
+    properties.put("loader_version", loader_version)
+    properties.put("fabric_api_version", fabric_api_version)
+    properties.put("create_version", create_version)
+    properties.put("minecraft_version", minecraft_version)
+
+    properties.forEach((k, v) -> inputs.property(k, v))
+
+    filesMatching("fabric.mod.json") {
+        expand properties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
