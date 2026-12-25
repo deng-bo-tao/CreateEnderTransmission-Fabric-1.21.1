@@ -1,1 +1,1 @@
-1212bfbed0bbd5155685312c444c11c21c6cfbd45ce8d074dd7d39c0d264cf74 *createendertransmission-2.1.1-1.21.1-fabric.jar
+50c5b303746d7dbef3da3cd1c6981c293161d4dc86af701d4dd01752ee3fb57f *createendertransmission-2.1.2-1.21.1-fabric.jar

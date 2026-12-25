@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 — 2.1.2-1.21.1-fabric：采集、掉落、配方与 SavedData 修复
+
+- 版本：`2.1.1-1.21.1-fabric` → **`2.1.2-1.21.1-fabric`**（版本号 / fabric.mod.json / jar 文件名 / README / release / SHA 同步）。
+- 挖掘/掉落：四个方块硬度 10 → **0.5（同泥土）**，爆炸抗性保留 1200；全部加入 `mineable/pickaxe`，删除 `needs_iron_tool` 标签，木镐即可采集并掉落自身。
+- 配方：为 Energy/Item/Fluid Transmitter 新增工作台 3×3 配方（`OSO / MEM / OPO`，分别使用 shaft / chute / mechanical pump），保留原有 3 条机械合成配方；加上 Chunk Loader 原有工作台配方，共 7 条。
+- 修复：`MatterTransmitterNetwork` 在 SavedData 反序列化时的 `savedData == null` 空指针（带流体通道数据的世界重载会触发），并在 `AbstractMatterTransmitterBlockEntity` 加入空值保护。
+- 验证：服务端正常启动并加载 2546 条配方（含全部 7 条本 mod 配方）；7 条配方 ID 与 4 条掉落表均通过游戏命令校验；木镐已设为最低采集工具（实际长按挖掘未完成录制）。
+
 ## 2026-12-23 — Fabric 1.21.1 移植（`2.1.1-1.21.1-fabric`）
 
 - 基于上游 `fabric/1.20` 分支与 `forge/1.21` 分支的 1.21.1 资源，移植到 Minecraft 1.21.1 + Fabric + Create Fabric 6.0.10.10（本机移植版）。

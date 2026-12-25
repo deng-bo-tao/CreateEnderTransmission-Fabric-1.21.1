@@ -17,10 +17,10 @@ public enum MatterTransmitterNetwork {
         @Override
         protected void onContentsChanged(int slot) {
             super.onContentsChanged(slot);
-            CreateEnderTransmission.savedData.setDirty();
+            markDirty();
         }
     }),
-    FLUID(() -> new SerializableSmartFluidTank(1000, contents -> CreateEnderTransmission.savedData.setDirty()))
+    FLUID(() -> new SerializableSmartFluidTank(1000, contents -> markDirty()))
     ;
 
     public final List<Map<String, INBTSerializable<CompoundTag>>> channels;
@@ -33,5 +33,15 @@ public enum MatterTransmitterNetwork {
         for (int i = 0; i < 10; i++) {
             channels.add(new HashMap<>());
         }
+    }
+
+    /**
+     * Called from the storage callbacks. During SavedData deserialization the global
+     * {@link CreateEnderTransmission#savedData} has not been assigned yet; the loaded data is already
+     * the current world state in that case, so it is safe to skip markDirty().
+     */
+    private static void markDirty() {
+        if (CreateEnderTransmission.savedData != null)
+            CreateEnderTransmission.savedData.setDirty();
     }
 }

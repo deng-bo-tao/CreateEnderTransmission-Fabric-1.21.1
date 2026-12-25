@@ -2,7 +2,7 @@
 
 基于上游 [Forsteri123/CreateEnderTransmission](https://github.com/Forsteri123/CreateEnderTransmission) 的 Fabric 1.21.1 非官方移植。
 
-- 版本：`2.1.1-1.21.1-fabric`
+- 版本：`2.1.2-1.21.1-fabric`
 - 游戏：Minecraft `1.21.1`
 - 加载器：Fabric Loader `0.16.9+`
 - 依赖：Fabric API `0.107.0+1.21.1`、**Create Reforged（fa移植版）`6.0.10.10+1.21.1`**（本机 Create 6.0.10.10 Fabric 移植版）
@@ -16,7 +16,8 @@
 - **Item Transmitter / 物品传输器**：相同频道/密码的传输器共享一个物品缓存；使用 Fabric Item Storage，可接漏斗/管道。
 - **Fluid Transmitter / 流体传输器**：相同频道/密码的传输器共享一个 1000mB 流体储罐；使用 Fabric Fluid Storage。
 - 传输器 GUI：右键打开，可设置网络频道 1–10 与密码。
-- 配方：区块加载器工作台配方；三种传输器机械合成配方。全部随 mod 提供。
+- 配方：区块加载器工作台配方；三种传输器同时提供 **工作台 3×3 配方** 与原有机械合成配方（共 7 条）。
+- 挖掘：四个机器方块硬度 **0.5（同泥土）**、爆炸抗性 1200；需要镐（`mineable/pickaxe`），**木镐即可采集并掉落自身**（已移除铁镐等级要求 `needs_iron_tool`）。
 
 ## 相对上游的移植改动
 
@@ -26,6 +27,10 @@
 - 配方 `acceptMirrored` 字段按 Fabric Create 6.0.10 的要求改为驼峰命名。
 - 去掉了上游 Fabric 版的 ForgeConfig `allow_chunk_loader` 资源条件；区块加载器始终可用。
 - 保留 Fluid Transmitter 的 `MountedFluidStorage.canUseAsStorage` Mixin。
+- 修复采集：四个方块全部加入 `mineable/pickaxe`；移除仅作用于 Energy Transmitter 的 `needs_iron_tool`，因此木镐及以上即可掉落。
+- 硬度由 10 调整为 0.5（同泥土），爆炸抗性保持 1200；掉落表为 4 个方块各掉落自身。
+- 为能量/物品/流体传输器新增工作台 3×3 配方（`OSO / MEM / OPO`），保留原有机械合成配方。
+- 修复 `MatterTransmitterNetwork` 回调在 SavedData 反序列化阶段访问尚未赋值的 `savedData` 导致的世界重载 NPE（流体通道有数据时触发）。
 
 ## 构建
 
@@ -37,7 +42,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 gradle -p . build --offline --no-daemon
 ```
 
-产物：`build/libs/createendertransmission-2.1.1-1.21.1-fabric.jar`。
+产物：`build/libs/createendertransmission-2.1.2-1.21.1-fabric.jar`。
 
 ## 验证记录
 
@@ -51,6 +56,9 @@ gradle -p . build --offline --no-daemon
 - **区块加载**：Chunk Loader 获得 16 RPM 动力，所在 `[39,38]` 区块被标记为强制加载。
 - **界面**：右键 Item Transmitter 正常打开配置界面（频道选择/密码框/确认按钮），渲染正常。
 - 流体通道：Fluid Transmitter 已注册并随客户端渲染；流体罐与 Fabric Fluid Storage 代码已移植。本次未搭建完整泵/管路自动化流体测试（见下）。
+- **配方校验**：`createendertransmission:crafting/{chunk_loader,energy_transmitter,item_transmitter,fluid_transmitter}` 与 `createendertransmission:mechanical_crafting/{energy_transmitter,item_transmitter,fluid_transmitter}` 共 7 条 ID 均被 `/recipe give` 识别；错误 ID 返回 Unknown recipe。
+- **掉落表校验**：`/loot give @a loot createendertransmission:blocks/<id>` 对四个方块均成功产出 1 个对应方块。
+- **采集属性**：四个方块均加入 `#minecraft:mineable/pickaxe`，无 `#minecraft:needs_iron_tool`；硬度 0.5、木镐为最低正确工具。已用木镐对准方块（截图 `2026-12-25_12.38.29.png`）；本轮未完成完整手动长按破坏录制，按原版工具判定逻辑验证。
 
 ## 已知限制 / 说明
 

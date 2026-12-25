@@ -26,7 +26,7 @@ public class TransmissionBlocks {
             REGISTRATE.block("chunk_loader", LoaderBlock::new)
                     .initialProperties(() -> net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK)
                     .properties(BlockBehaviour.Properties::noOcclusion)
-                    .properties(p -> p.strength(10.0F, 1200.0F))
+                    .properties(p -> p.strength(0.5F, 1200.0F))
                     .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
                     .transform(pickaxeOnly())
                     .blockstate((context, provider) -> provider.getVariantBuilder(context.getEntry()).forAllStates(state ->
@@ -43,7 +43,7 @@ public class TransmissionBlocks {
             REGISTRATE.block("energy_transmitter", EnergyTransmitterBlock::new)
                     .initialProperties(() -> net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK)
                     .properties(BlockBehaviour.Properties::noOcclusion)
-                    .properties(p -> p.strength(10.0F, 1200.0F))
+                    .properties(p -> p.strength(0.5F, 1200.0F))
                     .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
                     .transform(pickaxeOnly())
                     .blockstate(BlockStateGen.directionalBlockProvider(true))
@@ -58,7 +58,7 @@ public class TransmissionBlocks {
             REGISTRATE.block("item_transmitter", ItemTransmitterBlock::new)
                     .initialProperties(() -> net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK)
                     .properties(BlockBehaviour.Properties::noOcclusion)
-                    .properties(p -> p.strength(10.0F, 1200.0F))
+                    .properties(p -> p.strength(0.5F, 1200.0F))
                     .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
                     .transform(pickaxeOnly())
                     .blockstate((context, provider) -> provider.getVariantBuilder(context.getEntry()).forAllStates(state ->
@@ -74,7 +74,7 @@ public class TransmissionBlocks {
             REGISTRATE.block("fluid_transmitter", FluidTransmitterBlock::new)
                     .initialProperties(() -> net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK)
                     .properties(BlockBehaviour.Properties::noOcclusion)
-                    .properties(p -> p.strength(10.0F, 1200.0F))
+                    .properties(p -> p.strength(0.5F, 1200.0F))
                     .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
                     .transform(pickaxeOnly())
                     .blockstate((context, provider) -> provider.getVariantBuilder(context.getEntry()).forAllStates(state ->
